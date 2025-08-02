@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Generator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+    <h1>Password Generator</h1>
+
+    <label>Password Length:
+        <input type="number" id="length" min="4" max="32" value="12" oninput="updateLiveStrength()">
+    </label><br>
+    <table class="checkbox-table">
+        <tr>
+            <td><input type="checkbox" id="upper" checked onchange="updateLiveStrength()"> Include Uppercase</td>
+            <td><input type="checkbox" id="lower" checked onchange="updateLiveStrength()"> Include Lowercase</td>
+        </tr>
+        <tr>
+            <td><input type="checkbox" id="numbers" checked onchange="updateLiveStrength()"> Include Numbers</td>
+            <td><input type="checkbox" id="symbols" onchange="updateLiveStrength()"> Include Symbols</td>
+        </tr>
+    </table><br>
+    <button onclick="generatePassword()">Generate</button>
+
+    <p id="password"></p>
+
+    <!-- Strength meter -->
+    <div class="strength-container">
+        <div id="strength-bar"></div>
+    </div>
+    <p id="strength-label"></p>
+
+    <button onclick="copyPassword()">Copy to Clipboard</button>
+    <button onclick="downloadPassword()">Download as .txt</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
