@@ -10,6 +10,7 @@ function generatePassword() {
         .then(password => {
             document.getElementById('password').textContent = password;
             evaluateStrength(password);
+            loadHistory(); //refresh history
         });
 }
 
@@ -18,6 +19,24 @@ function copyPassword() {
     navigator.clipboard.writeText(password).then(() => {
         alert('Password copied to clipboard!');
     });
+}
+
+function loadHistory(){
+    fetch('/api/password/history')
+        .then(res => res.json())
+        .then(history => {
+                          const historyList = document.getElementById('history');
+                          historyList.innerHTML = "";
+                          history.forEach(pwd => {
+                              const list = document.createElement("list");
+                              lsit.textContent = pwd;
+                              historyList.appendChild(list);
+                          });
+        });
+}
+window.onload = () => {
+    updateLiveStrength();
+    loadHistory();
 }
 
 // Evaluate password strength based on actual password
